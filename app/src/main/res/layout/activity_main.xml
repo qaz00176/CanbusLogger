@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_root"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Header Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CX-5 CANBUS 本機擷取器 v1.0"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvStatusSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/bg_card"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="狀態：待命 | 紀錄：0 筆"
+            android:textColor="@color/accent_green"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Primary Actions Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+
+        <Button
+            android:id="@+id/btnScanServices"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/bg_button"
+            android:text="1. 掃描車機服務"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnToggleCapture"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/accent_blue"
+            android:text="2. 開始監聽"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnSaveDownload"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/accent_green"
+            android:text="3. 存到 Download"
+            android:textColor="#09130D"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnShareLog"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="0.8"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/bg_button"
+            android:text="分享"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnClearLog"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="0.7"
+            android:backgroundTint="@color/accent_red"
+            android:text="清空"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Action Marker Row (tap right before/after acting in car) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginBottom="10dp">
+
+        <LinearLayout
+            android:id="@+id/markerContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="動作標記："
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <Button android:id="@+id/mkDoorFl" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="左前門" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkDoorFr" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="右前門" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkDoorRear" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="後門/尾門" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkLight" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="開/關大燈" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkTurnL" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="左方向燈" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkTurnR" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="右方向燈" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkBrake" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="踩煞車" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkAc" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="6dp" android:backgroundTint="@color/bg_card" android:text="調冷氣" android:textColor="@color/accent_amber" android:textSize="12sp" />
+            <Button android:id="@+id/mkGear" android:layout_width="wrap_content" android:layout_height="40dp" android:backgroundTint="@color/bg_card" android:text="切換 P/R/D" android:textColor="@color/accent_amber" android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Live Log Output -->
+    <ScrollView
+        android:id="@+id/scrollLog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/bg_card"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvLogOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            android:textIsSelectable="true" />
+    </ScrollView>
+
+</LinearLayout>
