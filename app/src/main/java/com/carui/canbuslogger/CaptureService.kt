@@ -122,7 +122,7 @@ class CaptureService : Service(), LocationListener {
                 logcatProcess = proc
                 val reader = BufferedReader(InputStreamReader(proc.inputStream))
 
-                var line: String?
+                var line: String? = null
                 while (isRunning && reader.readLine().also { line = it } != null) {
                     val cur = line ?: continue
                     rawLines++
